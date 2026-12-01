@@ -4,7 +4,7 @@
 """Entry point for the trading card game."""
 
 from __future__ import annotations
-from gamefield import Game
+from Game import Game
 from minions.footman import FootManMinion
 
 
@@ -17,7 +17,7 @@ def main() -> int:
     game = Game(lambda player: print(f"Player {player.name} wins!"))
     testMinion = FootManMinion()
     game.gamefield.add_minion(game.player1, testMinion)
-    testMinion.calculateDamage(5, game.gamefield);
+    testMinion.calculate_damage(5, game);
     for minions in game.gamefield.minions.values():
         for minion in minions:
             print(f"{minion.name}: HP {minion.currentHp}")
