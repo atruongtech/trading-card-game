@@ -1,12 +1,18 @@
-from .Player import Player
-from .Targetable import Targetable
-
+from Player import Player
 
 from dataclasses import dataclass
+from enum import Enum, auto
+
+
+class TurnPhase(Enum):
+    DRAW = auto()
+    MAIN = auto()
+    BATTLE = auto()
+    END = auto()
 
 
 @dataclass
 class TurnContext:
     turn_player: Player
-    can_summon: bool
-    can_attack: list[Targetable]
+    phase: TurnPhase = TurnPhase.DRAW
+    can_summon: bool = False

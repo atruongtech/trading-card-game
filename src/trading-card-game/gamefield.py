@@ -1,5 +1,5 @@
-from .Player import Player
-from .Minion import Minion
+from Player import Player
+from Minion import Minion
 
 
 class Gamefield:

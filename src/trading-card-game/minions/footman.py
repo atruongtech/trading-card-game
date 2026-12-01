@@ -1,7 +1,12 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 from Minion import Minion
 from Card import Card
 
-from ..Game import Game
+if TYPE_CHECKING:
+    from Game import Game
 
 class FootManMinion(Minion):
     def __init__(self):
@@ -16,12 +21,9 @@ class FootManCard(Card):
         return game.turn_context.can_summon
 
     def on_cast(self, game: Game) -> None:
-        self.__cost(game)
-        game.gamefield.minions[game.turn_context.turn_player].append(FootManMinion())
+        game.gamefield.add_minion(game.turn_player, FootManMinion())
+        game.turn_context.can_summon = False
 
     @property
     def description(self) -> str:
         return "Run-of-the-mill soldier."
-
-    def __cost(self, game: Game):
-        game.turn_context.can_summon = False
