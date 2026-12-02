@@ -3,17 +3,19 @@ import unittest
 from Game import Game
 from minions.footman import FootManCard, FootManMinion
 from TurnContext import TurnPhase
+from Card import Card
+from Player import Player
 
 
 class GameTests(unittest.TestCase):
     def setUp(self):
-        self.winners = []
+        self.winners = list[Player]()
         self.game = Game(self.winners.append)
         self.player = self.game.turn_player
         self.opponent = self.game.get_opposing_player(self.player)
 
     def test_independent_starting_decks(self):
-        cards = []
+        cards = list[Card]()
         for player in self.game.players:
             self.assertEqual(len(player.hand), 5)
             self.assertEqual(len(player.deck), 15)
